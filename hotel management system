@@ -1,0 +1,137 @@
+#include <iostream>
+using namespace std;
+class hotel {
+private:
+    struct node {
+        int room_id;
+        string name;
+        string roomtype;
+        node* next;
+    };
+    node* head = NULL;
+public:
+    void menu();
+    void insert();
+    void update();
+    void del();
+    void search();
+    void show();
+};
+void hotel::menu() {
+    int choice;
+    do {
+        cout << "\n\n------ HOTEL MANAGEMENT SYSTEM ------";
+        cout << "\n1. Allocate Room";
+        cout << "\n2. Search Room";
+        cout << "\n3. Update Room";
+        cout << "\n4. Delete Room";
+        cout << "\n5. Show All Rooms";
+        cout << "\n6. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: insert(); break;
+            case 2: search(); break;
+            case 3: update(); break;
+            case 4: del(); break;
+            case 5: show(); break;
+            case 6: exit(0);
+            default: cout << "\nInvalid choice!";
+        }
+    } while (true);
+}
+void hotel::insert() {
+    node* new_node = new node;
+    cout << "\nEnter Room ID: ";
+    cin >> new_node->room_id;
+    cout << "Enter Customer Name: ";
+    cin >> new_node->name;
+    cout << "Enter Room Type (single/double): ";
+    cin >> new_node->roomtype;
+    new_node->next = NULL;
+    if (head == NULL)
+        head = new_node;
+    else {
+        node* ptr = head;
+        while (ptr->next != NULL)
+            ptr = ptr->next;
+        ptr->next = new_node;
+    }
+    cout << "\nRoom Allocated Successfully!";
+}
+void hotel::search() {
+    int id;
+    cout << "\nEnter Room ID to search: ";
+    cin >> id;
+    node* ptr = head;
+    while (ptr != NULL) {
+        if (ptr->room_id == id) {
+            cout << "\nRoom ID: " << ptr->room_id;
+            cout << "\nCustomer Name: " << ptr->name;
+            cout << "\nRoom Type: " << ptr->roomtype;
+            return;
+        }
+        ptr = ptr->next;
+    }
+    cout << "\nRoom not found!";
+}
+void hotel::update() {
+    int id;
+    cout << "\nEnter Room ID to update: ";
+    cin >> id;
+    node* ptr = head;
+    while (ptr != NULL) {
+        if (ptr->room_id == id) {
+            cout << "Enter New Customer Name: ";
+            cin >> ptr->name;
+            cout << "Enter New Room Type: ";
+            cin >> ptr->roomtype;
+            cout << "\nRecord Updated Successfully!";
+            return;
+        }
+        ptr = ptr->next;
+    }
+    cout << "\nRoom not found!";
+}
+void hotel::del() {
+    int id;
+    cout << "\nEnter Room ID to delete: ";
+    cin >> id;
+    node* ptr = head;
+    node* prev = NULL;
+    while (ptr != NULL) {
+        if (ptr->room_id == id) {
+            if (prev == NULL)
+                head = ptr->next;
+            else
+                prev->next = ptr->next;
+
+            delete ptr;
+            cout << "\nRoom Deleted Successfully!";
+            return;
+        }
+        prev = ptr;
+        ptr = ptr->next;
+    }
+    cout << "\nRoom not found!";
+}
+void hotel::show() {
+    node* ptr = head;
+    if (ptr == NULL) {
+        cout << "\nNo records available!";
+        return;
+    }
+    while (ptr != NULL) {
+        cout << "\n------------------";
+        cout << "\nRoom ID: " << ptr->room_id;
+        cout << "\nCustomer Name: " << ptr->name;
+        cout << "\nRoom Type: " << ptr->roomtype;
+        ptr = ptr->next;
+    }
+}
+int main() {
+    hotel h;
+    h.menu();
+    return 0;
+}
